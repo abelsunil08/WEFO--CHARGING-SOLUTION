@@ -1,0 +1,197 @@
+@keyframes energyFlowUp {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes bcAuroraFlowPrimary {
+  0%, 100% {
+    transform: translate3d(-8%, -5%, 0) scale(1) rotate(-4deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(9%, 6%, 0) scale(1.12) rotate(5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bcAuroraFlowSecondary {
+  0%, 100% {
+    transform: translate3d(7%, 4%, 0) scale(1.06) rotate(3deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.95) rotate(-5deg);
+    opacity: 0.96;
+  }
+}
+
+@keyframes bcCrimsonPulse {
+  0%, 100% {
+    transform: translate3d(4%, 3%, 0) scale(0.92);
+    opacity: 0.35;
+  }
+  45% {
+    transform: translate3d(-5%, -4%, 0) scale(1.12);
+    opacity: 0.88;
+  }
+  75% {
+    transform: translate3d(2%, -2%, 0) scale(1.02);
+    opacity: 0.62;
+  }
+}
+
+@keyframes bcWaveScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bcWaveScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bcTrailPulse {
+  0% {
+    transform: translate3d(-30%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(130%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes bcSvgFlow {
+  0% {
+    stroke-dashoffset: 640;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bcRaySweep {
+  0%, 100% {
+    transform: translate3d(-7%, 0, 0) skewX(-18deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(8%, -2%, 0) skewX(-14deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes bcRingExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.72);
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-energy-up {
+  animation: energyFlowUp 1.6s linear infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+.bc-aurora-flow-a {
+  animation: bcAuroraFlowPrimary 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bc-aurora-flow-b {
+  animation: bcAuroraFlowSecondary 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bc-crimson-pulse {
+  animation: bcCrimsonPulse 19s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bc-wave-scroll {
+  animation: bcWaveScroll 24s linear infinite;
+  will-change: transform;
+}
+
+.bc-wave-scroll-slow {
+  animation: bcWaveScrollReverse 34s linear infinite;
+  will-change: transform;
+}
+
+.bc-ray-sweep {
+  animation: bcRaySweep 17s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bc-trail-sweep {
+  animation: bcTrailPulse 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bc-svg-flow {
+  stroke-dasharray: 180 460;
+  animation: bcSvgFlow 9s linear infinite;
+}
+
+.bc-ring-expand {
+  animation: bcRingExpand 8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.bc-bg-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-aurora-flow-a,
+  .bc-aurora-flow-b,
+  .bc-crimson-pulse,
+  .bc-wave-scroll,
+  .bc-wave-scroll-slow,
+  .bc-ray-sweep,
+  .bc-trail-sweep,
+  .bc-svg-flow,
+  .bc-ring-expand {
+    animation: none !important;
+  }
+}
